@@ -8,6 +8,7 @@ public class InputManager : MonoBehaviour, Controls.IPlayerActions
     [field: SerializeField] public Vector2 MoveInput { get; private set; }
 
     public event Action OnAttacking;
+    public event Action OnPausePressed;
 
     private Controls _inputAction;
     #endregion
@@ -51,6 +52,13 @@ public class InputManager : MonoBehaviour, Controls.IPlayerActions
     public void OnAttack()
     {
         OnAttacking?.Invoke();
+    }
+
+    public void OnPause(InputAction.CallbackContext context)
+    {
+        if (!context.performed) return;
+
+        OnPausePressed?.Invoke();
     }
     #endregion
 
