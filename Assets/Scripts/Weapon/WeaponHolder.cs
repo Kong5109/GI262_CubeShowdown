@@ -13,6 +13,7 @@ public class WeaponHolder : MonoBehaviour
     [field: SerializeField] public Player Player { get; private set; }
 
     public event Action<BowSO> OnBowChanged;
+    public event Action<GameObject> OnArrowChanged;
     #endregion
 
     #region Unity Lifecycle
@@ -46,6 +47,7 @@ public class WeaponHolder : MonoBehaviour
         }
 
         ArrowPrefab = arrowPrefab;
+        OnArrowChanged?.Invoke(ArrowPrefab);
     }
 
     public void SetBowData(BowSO bowData)

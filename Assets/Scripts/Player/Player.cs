@@ -15,8 +15,11 @@ public class Player : MonoBehaviour
     [field: SerializeField] public float TargetRange { get; private set; } = 7f;
 
     public event Action<int> OnGoldChanged;
+    public event Action<int, int> OnHealthChanged;
 
     private const int MinGoldChange = 0;
+    private const int MinHealth = 0;
+    private const int MinHealthChange = 0;
     #endregion
 
     #region Unity Lifecycle
@@ -25,6 +28,11 @@ public class Player : MonoBehaviour
         if (WeaponHolder == null)
         {
             WeaponHolder = GetComponentInChildren<WeaponHolder>();
+        }
+
+        if (CurrentHP <= MinHealth)
+        {
+            CurrentHP = MaxHP;
         }
     }
 
@@ -39,6 +47,32 @@ public class Player : MonoBehaviour
     public void Shoot()
     {
         WeaponHolder?.Shoot();
+    }
+
+    public void TakeDamage(int amount)
+    {
+        if (amount <= MinHealthChange)
+        {
+            return;
+        }
+
+        SetHP(CurrentHP - amount);
+    }
+
+    public void Heal(int amount)
+    {
+        if (amount <= MinHealthChange)
+        {
+            return;
+        }
+
+        SetHP(CurrentHP + amount);
+    }
+
+    public void SetHP(int value)
+    {
+        CurrentHP = Mathf.Clamp(value, MinHealth, MaxHP);
+        OnHealthChanged?.Invoke(CurrentHP, MaxHP);
     }
 
     public void AddGold(int amount)

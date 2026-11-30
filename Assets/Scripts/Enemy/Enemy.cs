@@ -15,21 +15,29 @@ public class Enemy : MonoBehaviour
     [field: SerializeField] public float TargetRefreshInterval { get; private set; } = 0.25f;
     [field: SerializeField] public float AttackTriggerRange { get; private set; } = 1.5f;
 
+    [field: Header("Rewards")]
+    [field: SerializeField] public int GoldDropAmount { get; private set; } = 10;
+    [field: SerializeField] public GoldPickup GoldDropPrefab { get; private set; }
+    [field: SerializeField] public Vector3 DropSpawnOffset { get; private set; } = new Vector3(0f, 0.5f, 0f);
+
     public bool IsStunned => _stunSources.Count > 0;
     public float EffectiveSpeed => IsStunned ? ZeroSpeed : Speed * _speedMultiplier;
 
     public event Action OnAttacking;
+    public event Action<Enemy> OnDied;
 
     private const float DefaultSpeedMultiplier = 1f;
     private const float MinSpeedMultiplier = 0f;
     private const float ZeroSpeed = 0f;
     private const float ReadyTimer = 0f;
     private const int DeathHPThreshold = 0;
+    private const int MinGoldDropAmount = 0;
 
     private readonly Dictionary<object, float> _speedModifiers = new Dictionary<object, float>();
     private readonly HashSet<object> _stunSources = new HashSet<object>();
     private float _speedMultiplier = DefaultSpeedMultiplier;
     private float _refreshTimer;
+    private bool _isDead;
     #endregion
 
     #region Unity Lifecycle
@@ -143,10 +151,36 @@ public class Enemy : MonoBehaviour
 
     private void CheckDeath()
     {
-        if (HP <= DeathHPThreshold)
+        if (_isDead || HP > DeathHPThreshold)
         {
-            Destroy(gameObject);
+            return;
         }
+
+        _isDead = true;
+        DropGold();
+        OnDied?.Invoke(this);
+        Destroy(gameObject);
+    }
+
+    private void DropGold()
+    {
+        if (GoldDropAmount <= MinGoldDropAmount)
+        {
+            return;
+        }
+
+        if (GoldDropPrefab != null)
+        {
+            GoldPickup pickup = Instantiate(GoldDropPrefab, transform.position + DropSpawnOffset, Quaternion.identity);
+            pickup.SetGoldAmount(GoldDropAmount);
+            return;
+        }
+
+        Player recipient = Target != null && Target.gameObject.activeInHierarchy
+            ? Target
+            : FindNearestPlayer();
+
+        recipient?.AddGold(GoldDropAmount);
     }
     #endregion
 }
