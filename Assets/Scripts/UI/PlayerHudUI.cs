@@ -8,6 +8,7 @@ public class PlayerHudUI : MonoBehaviour
     [field: SerializeField] public WeaponHolder WeaponHolder { get; private set; }
 
     [field: Header("HUD Settings")]
+    [field: SerializeField] public UnityEngine.UI.Image.FillMethod HpFillMethod { get; private set; } = UnityEngine.UI.Image.FillMethod.Horizontal;
     [field: SerializeField] public float SmoothFillSpeed { get; private set; } = 8f;
     [field: SerializeField] public float LowHpThreshold { get; private set; } = 0.3f;
     [field: SerializeField] public Color NormalHpColor { get; private set; } = new Color(0.90f, 0.22f, 0.27f, 1f);
@@ -181,8 +182,10 @@ public class PlayerHudUI : MonoBehaviour
         }
 
         _hpFillImage.type = UnityEngine.UI.Image.Type.Filled;
-        _hpFillImage.fillMethod = UnityEngine.UI.Image.FillMethod.Vertical;
-        _hpFillImage.fillOrigin = (int)UnityEngine.UI.Image.OriginVertical.Bottom;
+        _hpFillImage.fillMethod = HpFillMethod;
+        _hpFillImage.fillOrigin = HpFillMethod == UnityEngine.UI.Image.FillMethod.Horizontal
+            ? (int)UnityEngine.UI.Image.OriginHorizontal.Left
+            : (int)UnityEngine.UI.Image.OriginVertical.Bottom;
     }
 
     private void SubscribeEvents()

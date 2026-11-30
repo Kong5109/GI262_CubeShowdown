@@ -31,6 +31,11 @@ public class EnemyDeathState : EnemyBaseState
             stateMachine.Controller.enabled = false;
         }
 
+        if (stateMachine != null && stateMachine.TryGetComponent(out CharacterPhysics physics))
+        {
+            physics.enabled = false;
+        }
+
         stateMachine?.Animator?.CrossFadeInFixedTime(DyingAnimation, CrossFadeDuration);
     }
 

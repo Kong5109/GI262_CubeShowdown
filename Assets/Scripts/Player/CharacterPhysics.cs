@@ -30,6 +30,11 @@ public class CharacterPhysics : MonoBehaviour
 
     private void Update()
     {
+        if (_controller == null || !_controller.enabled || !_controller.gameObject.activeInHierarchy)
+        {
+            return;
+        }
+
         ApplyGravity();
         ApplyImpact();
         ApplyMovement();
