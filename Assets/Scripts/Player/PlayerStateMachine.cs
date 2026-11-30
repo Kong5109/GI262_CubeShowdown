@@ -44,6 +44,11 @@ public class PlayerStateMachine : MonoBehaviour
 
     private void Update()
     {
+        if (Player != null && Player.IsDead)
+        {
+            return;
+        }
+
         this.state?.Tick(Time.deltaTime);
     }
     #endregion

@@ -15,6 +15,13 @@ public class Enemy : MonoBehaviour
     [field: SerializeField] public float TargetRefreshInterval { get; private set; } = 0.25f;
     [field: SerializeField] public float AttackTriggerRange { get; private set; } = 1.5f;
 
+    [field: Header("Combat")]
+    [field: SerializeField] public int AttackDamage { get; private set; } = 15;
+    [field: SerializeField] public float AttackHitboxStartNormalized { get; private set; } = 0.35f;
+    [field: SerializeField] public float AttackHitboxEndNormalized { get; private set; } = 0.65f;
+    [field: SerializeField] public Vector3 AttackHitboxOffset { get; private set; } = new Vector3(0f, 1.0f, 1.0f);
+    [field: SerializeField] public Vector3 AttackHitboxSize { get; private set; } = new Vector3(1.2f, 1.4f, 1.4f);
+
     [field: Header("Rewards")]
     [field: SerializeField] public int GoldDropAmount { get; private set; } = 10;
     [field: SerializeField] public GoldPickup GoldDropPrefab { get; private set; }
@@ -35,9 +42,11 @@ public class Enemy : MonoBehaviour
     private const float ReadyTimer = 0f;
     private const int DeathHPThreshold = 0;
     private const int MinGoldDropAmount = 0;
+    private const string AttackHitboxName = "AttackHitbox";
 
     private readonly Dictionary<object, float> _speedModifiers = new Dictionary<object, float>();
     private readonly HashSet<object> _stunSources = new HashSet<object>();
+    private EnemyAttackHitbox _attackHitbox;
     private float _speedMultiplier = DefaultSpeedMultiplier;
     private float _refreshTimer;
     private bool _isDead;
@@ -125,6 +134,22 @@ public class Enemy : MonoBehaviour
 
         _stunSources.Remove(source);
     }
+
+    public void EnableAttackHitbox()
+    {
+        if (_isDead)
+        {
+            return;
+        }
+
+        EnsureAttackHitbox();
+        _attackHitbox?.SetActiveHitbox(true);
+    }
+
+    public void DisableAttackHitbox()
+    {
+        _attackHitbox?.SetActiveHitbox(false);
+    }
     #endregion
 
     #region Private Methods
@@ -184,11 +209,32 @@ public class Enemy : MonoBehaviour
 
     private void DisableColliders()
     {
+        DisableAttackHitbox();
+
         Collider[] colliders = GetComponentsInChildren<Collider>();
         for (int i = 0; i < colliders.Length; i++)
         {
             colliders[i].enabled = false;
         }
+    }
+
+    private void EnsureAttackHitbox()
+    {
+        if (_attackHitbox != null)
+        {
+            return;
+        }
+
+        _attackHitbox = GetComponentInChildren<EnemyAttackHitbox>(true);
+        if (_attackHitbox == null)
+        {
+            GameObject hitboxObj = new GameObject(AttackHitboxName);
+            hitboxObj.transform.SetParent(transform, false);
+            hitboxObj.layer = gameObject.layer;
+            _attackHitbox = hitboxObj.AddComponent<EnemyAttackHitbox>();
+        }
+
+        _attackHitbox.Initialize(this, AttackHitboxOffset, AttackHitboxSize);
     }
 
     private void DropGold()

@@ -26,6 +26,7 @@ public class WaveManager : MonoBehaviour
     private const float ReadyTimer = 0f;
     private const float MinSpawnInterval = 0f;
     private const int EmptyQueueCount = 0;
+    private const int MinWaveNumber = 1;
 
     private readonly Queue<GameObject> _enemyLeftToSpawn = new Queue<GameObject>();
     private readonly HashSet<Enemy> _aliveEnemies = new HashSet<Enemy>();
@@ -74,6 +75,20 @@ public class WaveManager : MonoBehaviour
 
         IsSpawning = true;
         _spawnTimer = ReadyTimer;
+    }
+
+    public void ResetCurrentWaveOnPlayerDeath()
+    {
+        if (IsWaveActive)
+        {
+            CurrentWave = Mathf.Max(MinWaveNumber, CurrentWave - 1);
+        }
+
+        IsSpawning = false;
+        IsWaveActive = false;
+        _enemyLeftToSpawn.Clear();
+        ClearAllAliveEnemies();
+        OnWaveCleared?.Invoke(CurrentWave);
     }
 
     public void CalculateEnemyToSpawn()
@@ -168,6 +183,29 @@ public class WaveManager : MonoBehaviour
 
         IsWaveActive = false;
         OnWaveCleared?.Invoke(CurrentWave);
+    }
+
+    private void ClearAllAliveEnemies()
+    {
+        foreach (Enemy tracked in _aliveEnemies)
+        {
+            if (tracked != null)
+            {
+                tracked.OnDied -= HandleSpawnedEnemyDied;
+                Destroy(tracked.gameObject);
+            }
+        }
+        _aliveEnemies.Clear();
+
+        Enemy[] sceneEnemies = FindObjectsByType<Enemy>();
+        for (int i = 0; i < sceneEnemies.Length; i++)
+        {
+            Enemy enemy = sceneEnemies[i];
+            if (enemy != null)
+            {
+                Destroy(enemy.gameObject);
+            }
+        }
     }
 
     private Transform GetSpawnPoint()
