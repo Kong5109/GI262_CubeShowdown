@@ -25,6 +25,14 @@ public class EnemyStateMachine : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        if (Enemy != null)
+        {
+            Enemy.OnDied += HandleEnemyDied;
+        }
+    }
+
     private void Start()
     {
         SwitchState(new EnemyChasingState(this));
@@ -32,7 +40,8 @@ public class EnemyStateMachine : MonoBehaviour
 
     private void Update()
     {
-        bool isStunned = Enemy != null && Enemy.IsStunned;
+        bool isDead = Enemy != null && Enemy.IsDead;
+        bool isStunned = !isDead && Enemy != null && Enemy.IsStunned;
         if (Animator != null)
         {
             Animator.speed = isStunned ? PausedAnimatorSpeed : NormalAnimatorSpeed;
@@ -44,6 +53,14 @@ public class EnemyStateMachine : MonoBehaviour
         }
 
         _state?.Tick(Time.deltaTime);
+    }
+
+    private void OnDisable()
+    {
+        if (Enemy != null)
+        {
+            Enemy.OnDied -= HandleEnemyDied;
+        }
     }
     #endregion
 
@@ -57,5 +74,9 @@ public class EnemyStateMachine : MonoBehaviour
     #endregion
 
     #region Private Methods
+    private void HandleEnemyDied(Enemy _)
+    {
+        SwitchState(new EnemyDeathState(this));
+    }
     #endregion
 }

@@ -139,7 +139,8 @@ public class EnemyHealthBarUI : MonoBehaviour
             return;
         }
 
-        bool shouldHide = HideWhenFull && _targetFill >= MaxFill - FillSnapThreshold;
+        bool isDead = _targetFill <= MinFill + FillSnapThreshold;
+        bool shouldHide = isDead || (HideWhenFull && _targetFill >= MaxFill - FillSnapThreshold);
         _canvasGroup.alpha = shouldHide ? HiddenAlpha : FullAlpha;
     }
 

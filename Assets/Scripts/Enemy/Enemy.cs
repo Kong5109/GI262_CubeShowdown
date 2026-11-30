@@ -21,6 +21,7 @@ public class Enemy : MonoBehaviour
     [field: SerializeField] public Vector3 DropSpawnOffset { get; private set; } = new Vector3(0f, 0.5f, 0f);
 
     public int MaxHP { get; private set; }
+    public bool IsDead => _isDead;
     public bool IsStunned => _stunSources.Count > 0;
     public float EffectiveSpeed => IsStunned ? ZeroSpeed : Speed * _speedMultiplier;
 
@@ -171,9 +172,23 @@ public class Enemy : MonoBehaviour
         }
 
         _isDead = true;
+        DisableColliders();
         DropGold();
         OnDied?.Invoke(this);
-        Destroy(gameObject);
+
+        if (GetComponentInChildren<EnemyStateMachine>() == null)
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void DisableColliders()
+    {
+        Collider[] colliders = GetComponentsInChildren<Collider>();
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            colliders[i].enabled = false;
+        }
     }
 
     private void DropGold()
