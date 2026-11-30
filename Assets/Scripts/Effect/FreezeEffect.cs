@@ -3,7 +3,7 @@ using UnityEngine;
 public class FreezeEffect : Effect
 {
     #region Fields & Properties
-    private const float DefaultFreezeDuration = 2f;
+    public float DefaultFreezeDuration = 2f;
     #endregion
 
     #region Unity Lifecycle
