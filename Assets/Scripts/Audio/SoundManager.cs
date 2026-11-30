@@ -49,8 +49,14 @@ public class SoundManager : MonoSingleton<SoundManager>
             return;
         }
 
+        AudioClip clip = entry.GetClip();
+        if (clip == null)
+        {
+            return;
+        }
+
         _sfxSource.pitch = ComputePitch(entry.PitchVariance);
-        _sfxSource.PlayOneShot(entry.Clip, entry.Volume * MasterVolume);
+        _sfxSource.PlayOneShot(clip, entry.Volume * MasterVolume);
     }
 
     public void PlayAtPosition(SoundType type, Vector3 position)
@@ -60,7 +66,13 @@ public class SoundManager : MonoSingleton<SoundManager>
             return;
         }
 
-        AudioSource.PlayClipAtPoint(entry.Clip, position, entry.Volume * MasterVolume);
+        AudioClip clip = entry.GetClip();
+        if (clip == null)
+        {
+            return;
+        }
+
+        AudioSource.PlayClipAtPoint(clip, position, entry.Volume * MasterVolume);
     }
 
     public void PlayBGM(SoundType type)
@@ -70,7 +82,13 @@ public class SoundManager : MonoSingleton<SoundManager>
             return;
         }
 
-        _bgmSource.clip = entry.Clip;
+        AudioClip clip = entry.GetClip();
+        if (clip == null)
+        {
+            return;
+        }
+
+        _bgmSource.clip = clip;
         _bgmSource.volume = entry.Volume * MasterVolume;
         _bgmSource.loop = true;
         _bgmSource.pitch = DefaultPitch;
@@ -119,7 +137,7 @@ public class SoundManager : MonoSingleton<SoundManager>
         for (int i = 0; i < _sounds.Count; i++)
         {
             SoundEntry entry = _sounds[i];
-            if (entry != null && entry.Clip != null)
+            if (entry != null && entry.HasAnyClip())
             {
                 _soundLookup[entry.Type] = entry;
             }
@@ -133,7 +151,7 @@ public class SoundManager : MonoSingleton<SoundManager>
             BuildLookup();
         }
 
-        return _soundLookup.TryGetValue(type, out entry) && entry.Clip != null;
+        return _soundLookup.TryGetValue(type, out entry) && entry.HasAnyClip();
     }
 
     private static float ComputePitch(float variance)

@@ -4463,7 +4463,14 @@ MonoBehaviour:
     <MaxSpawnAmount>k__BackingField: 10
     <StartSpawnAtWave>k__BackingField: 1
     <EndSpawnAtWave>k__BackingField: -1
-    <SpawnEveryWave>k__BackingField: 1
+    <SpawnEveryWave>k__BackingField: 2
+  - <EnemyPrefab>k__BackingField: {fileID: 8866578796244434332, guid: 9c981009eab88e844b6c247b20c101db, type: 3}
+    <StartSpawnAmount>k__BackingField: 1
+    <IncreaseAmountPerWave>k__BackingField: 1
+    <MaxSpawnAmount>k__BackingField: 10
+    <StartSpawnAtWave>k__BackingField: 2
+    <EndSpawnAtWave>k__BackingField: -1
+    <SpawnEveryWave>k__BackingField: 2
   <SpawnInterval>k__BackingField: 0.5
   <SpawnPoints>k__BackingField:
   - {fileID: 529654544}
@@ -14830,31 +14837,40 @@ MonoBehaviour:
   _sounds:
   - <Type>k__BackingField: 0
     <Clip>k__BackingField: {fileID: 8300000, guid: e503744c3e09f894cba3b7217079bb99, type: 3}
+    <RandomClips>k__BackingField: []
     <Volume>k__BackingField: 0.45
     <PitchVariance>k__BackingField: 0
     <Loop>k__BackingField: 1
   - <Type>k__BackingField: 1
     <Clip>k__BackingField: {fileID: 8300000, guid: 2d03e4353e2d0014892fe0af6c4fcbf9, type: 3}
+    <RandomClips>k__BackingField: []
     <Volume>k__BackingField: 0.85
     <PitchVariance>k__BackingField: 0.08
     <Loop>k__BackingField: 0
   - <Type>k__BackingField: 2
     <Clip>k__BackingField: {fileID: 8300000, guid: 4afc22657138ea049a793aff714e62f8, type: 3}
+    <RandomClips>k__BackingField: []
     <Volume>k__BackingField: 0.85
     <PitchVariance>k__BackingField: 0.08
     <Loop>k__BackingField: 0
   - <Type>k__BackingField: 3
     <Clip>k__BackingField: {fileID: 8300000, guid: e1177ca8b80da9d4bb78d5cb9ba2a117, type: 3}
+    <RandomClips>k__BackingField: []
     <Volume>k__BackingField: 0.9
     <PitchVariance>k__BackingField: 0.06
     <Loop>k__BackingField: 0
   - <Type>k__BackingField: 4
     <Clip>k__BackingField: {fileID: 8300000, guid: faea7f53660eef44a829cbd5a042ccf7, type: 3}
+    <RandomClips>k__BackingField: []
     <Volume>k__BackingField: 0.85
     <PitchVariance>k__BackingField: 0.03
     <Loop>k__BackingField: 0
   - <Type>k__BackingField: 5
     <Clip>k__BackingField: {fileID: 8300000, guid: 993eda55e2b95314aa1a973b1e56a6f9, type: 3}
+    <RandomClips>k__BackingField:
+    - {fileID: 8300000, guid: dde947806ff53fd4686c0f21986ded17, type: 3}
+    - {fileID: 8300000, guid: 724913528c0044f40951fd02993cf577, type: 3}
+    - {fileID: 8300000, guid: 4b3ce0d25db42f4468b701ea9e0233dc, type: 3}
     <Volume>k__BackingField: 0.65
     <PitchVariance>k__BackingField: 0.08
     <Loop>k__BackingField: 0
@@ -19927,6 +19943,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 980946229171527147, guid: bc8ced39641bfe34f81748861606ef55, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2583369672837603468, guid: bc8ced39641bfe34f81748861606ef55, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5203216720558802415, guid: bc8ced39641bfe34f81748861606ef55, type: 3}
