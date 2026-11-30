@@ -120,6 +120,7 @@ public class ArrowShopUI : MonoBehaviour
     [ContextMenu("Open Shop")]
     public void OpenShop()
     {
+        SoundManager.Instance?.Play(SoundType.UISelectDefault);
         SetShopVisible(true);
         SetStatusMessage(DefaultStatusHint);
         RefreshAllNodes();
@@ -128,6 +129,7 @@ public class ArrowShopUI : MonoBehaviour
     [ContextMenu("Close Shop")]
     public void CloseShop()
     {
+        SoundManager.Instance?.Play(SoundType.UISelectDefault);
         SetShopVisible(false);
     }
 

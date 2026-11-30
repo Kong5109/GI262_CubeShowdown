@@ -44,6 +44,8 @@ public class Bow : MonoBehaviour
                 ShootSingleShot(arrow, ShootPoint.forward);
                 break;
         }
+
+        SoundManager.Instance?.Play(SoundType.ArrowShoot);
     }
     #endregion
 

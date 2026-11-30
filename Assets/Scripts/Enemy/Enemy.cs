@@ -212,6 +212,7 @@ public class Enemy : MonoBehaviour
         if (recipient != null)
         {
             recipient.AddGold(GoldDropAmount);
+            SoundManager.Instance?.Play(SoundType.CoinGet);
             FloatingPopupManager.Instance?.ShowGold(transform.position, GoldDropAmount);
         }
     }

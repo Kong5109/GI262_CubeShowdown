@@ -149,6 +149,7 @@ public class GoldPickup : MonoBehaviour
         if (GoldAmount > MinGoldAmount)
         {
             player.AddGold(GoldAmount);
+            SoundManager.Instance?.Play(SoundType.CoinGet);
             FloatingPopupManager.Instance?.ShowGold(transform.position, GoldAmount);
         }
 

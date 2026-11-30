@@ -161,12 +161,12 @@ public class MainMenuUI : MonoBehaviour
 
         if (_playButton != null)
         {
-            _playButton.onClick.AddListener(CloseMenu);
+            _playButton.onClick.AddListener(HandlePlayClicked);
         }
 
         if (_exitButton != null)
         {
-            _exitButton.onClick.AddListener(ExitGame);
+            _exitButton.onClick.AddListener(HandleExitClicked);
         }
     }
 
@@ -179,13 +179,25 @@ public class MainMenuUI : MonoBehaviour
 
         if (_playButton != null)
         {
-            _playButton.onClick.RemoveListener(CloseMenu);
+            _playButton.onClick.RemoveListener(HandlePlayClicked);
         }
 
         if (_exitButton != null)
         {
-            _exitButton.onClick.RemoveListener(ExitGame);
+            _exitButton.onClick.RemoveListener(HandleExitClicked);
         }
+    }
+
+    private void HandlePlayClicked()
+    {
+        SoundManager.Instance?.Play(SoundType.UISelectDefault);
+        CloseMenu();
+    }
+
+    private void HandleExitClicked()
+    {
+        SoundManager.Instance?.Play(SoundType.UISelectDefault);
+        ExitGame();
     }
 
     private void HandlePausePressed()

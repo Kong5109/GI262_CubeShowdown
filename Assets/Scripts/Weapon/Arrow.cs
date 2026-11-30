@@ -162,6 +162,7 @@ public class Arrow : MonoBehaviour
     {
         _hitEnemies.Add(enemy);
         enemy.TakeDamage(_damage);
+        SoundManager.Instance?.Play(SoundType.ArrowHit);
         ApplyEffect(enemy);
         _hasDealtDamage = true;
         _hitCount++;

@@ -14,17 +14,21 @@ public class WaveManager : MonoBehaviour
     [field: SerializeField] public Transform[] SpawnPoints { get; private set; }
 
     public bool IsSpawning { get; private set; }
+    public bool IsWaveActive { get; private set; }
+    public bool CanStartNextWave => !IsSpawning && _aliveEnemies.Count == EmptyQueueCount;
     public int RemainingEnemiesToSpawn => _enemyLeftToSpawn.Count;
 
     public event Action<int> OnWaveStarted;
     public event Action<GameObject> OnEnemySpawned;
     public event Action<int> OnWaveSpawnCompleted;
+    public event Action<int> OnWaveCleared;
 
     private const float ReadyTimer = 0f;
     private const float MinSpawnInterval = 0f;
     private const int EmptyQueueCount = 0;
 
     private readonly Queue<GameObject> _enemyLeftToSpawn = new Queue<GameObject>();
+    private readonly HashSet<Enemy> _aliveEnemies = new HashSet<Enemy>();
     private float _spawnTimer;
     #endregion
 
@@ -50,14 +54,21 @@ public class WaveManager : MonoBehaviour
     [ContextMenu("Start Wave")]
     public void StartWave()
     {
+        if (!CanStartNextWave)
+        {
+            return;
+        }
+
         CurrentWave++;
         CalculateEnemyToSpawn();
+        IsWaveActive = true;
         OnWaveStarted?.Invoke(CurrentWave);
 
         if (_enemyLeftToSpawn.Count == EmptyQueueCount)
         {
             IsSpawning = false;
             OnWaveSpawnCompleted?.Invoke(CurrentWave);
+            CheckWaveCleared();
             return;
         }
 
@@ -103,6 +114,7 @@ public class WaveManager : MonoBehaviour
         {
             Transform spawnPoint = GetSpawnPoint();
             GameObject spawnedEnemy = Instantiate(enemyPrefab, spawnPoint.position, spawnPoint.rotation);
+            RegisterSpawnedEnemy(spawnedEnemy);
             OnEnemySpawned?.Invoke(spawnedEnemy);
         }
 
@@ -119,6 +131,43 @@ public class WaveManager : MonoBehaviour
     {
         IsSpawning = false;
         OnWaveSpawnCompleted?.Invoke(CurrentWave);
+        CheckWaveCleared();
+    }
+
+    private void RegisterSpawnedEnemy(GameObject spawnedEnemy)
+    {
+        if (spawnedEnemy == null || !spawnedEnemy.TryGetComponent(out Enemy enemy))
+        {
+            return;
+        }
+
+        if (_aliveEnemies.Add(enemy))
+        {
+            enemy.OnDied += HandleSpawnedEnemyDied;
+        }
+    }
+
+    private void HandleSpawnedEnemyDied(Enemy enemy)
+    {
+        if (enemy != null)
+        {
+            enemy.OnDied -= HandleSpawnedEnemyDied;
+            _aliveEnemies.Remove(enemy);
+        }
+
+        CheckWaveCleared();
+    }
+
+    private void CheckWaveCleared()
+    {
+        _aliveEnemies.RemoveWhere(e => e == null || e.IsDead);
+        if (!IsWaveActive || IsSpawning || _aliveEnemies.Count > EmptyQueueCount)
+        {
+            return;
+        }
+
+        IsWaveActive = false;
+        OnWaveCleared?.Invoke(CurrentWave);
     }
 
     private Transform GetSpawnPoint()

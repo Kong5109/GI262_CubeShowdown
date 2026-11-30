@@ -111,6 +111,7 @@ public class BowShopUI : MonoBehaviour
     [ContextMenu("Open Shop")]
     public void OpenShop()
     {
+        SoundManager.Instance?.Play(SoundType.UISelectDefault);
         SetShopVisible(true);
         SyncEquippedFromWeaponHolder();
         SetStatusMessage(DefaultStatusHint);
@@ -120,6 +121,7 @@ public class BowShopUI : MonoBehaviour
     [ContextMenu("Close Shop")]
     public void CloseShop()
     {
+        SoundManager.Instance?.Play(SoundType.UISelectDefault);
         SetShopVisible(false);
     }
 

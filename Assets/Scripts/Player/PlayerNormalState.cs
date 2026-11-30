@@ -5,12 +5,15 @@ public class PlayerNormalState : PlayerBaseState
     #region Fields & Properties
     private const float MinMoveThresholdSqr = 0.001f;
     private const float crossFadeDuration = 0.1f;
+    private const float FootstepInterval = 0.38f;
+    private const float ReadyFootstepTimer = 0f;
     private const string locomotionAnimation = "Locomotion";
 
     private static readonly int MoveXHash = Animator.StringToHash("MoveX");
     private static readonly int MoveYHash = Animator.StringToHash("MoveY");
 
     private Vector2 _currentMoveInput;
+    private float _footstepTimer;
     #endregion
 
     #region Public Methods
@@ -48,10 +51,28 @@ public class PlayerNormalState : PlayerBaseState
         Move(worldMoveDir, deltaTIme);
         FaceTarget(worldMoveDir, deltaTIme);
         UpdateAnimation(input, deltaTIme);
+        UpdateFootstepSound(input, deltaTIme);
     }
     #endregion
 
     #region Private Methods
+    private void UpdateFootstepSound(Vector2 input, float deltaTime)
+    {
+        if (input.sqrMagnitude < MinMoveThresholdSqr)
+        {
+            _footstepTimer = ReadyFootstepTimer;
+            return;
+        }
+
+        _footstepTimer -= deltaTime;
+        if (_footstepTimer > ReadyFootstepTimer)
+        {
+            return;
+        }
+
+        _footstepTimer = FootstepInterval;
+        SoundManager.Instance?.Play(SoundType.WalkingForest);
+    }
     /// <summary>
     /// Converts 2D input (WASD) into a 3D movement direction relative to the main camera's horizontal facing plane.
     /// </summary>
