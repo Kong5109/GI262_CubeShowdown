@@ -7,6 +7,10 @@ public class Arrow : MonoBehaviour
 {
     #region Fields & Properties
     [field: SerializeField] public ArrowSO ArrowSO { get; private set; }
+    [field: SerializeField] public float TrailDestroyDelay { get; private set; } = 0.25f;
+
+    private const string TrailChildName = "Trail";
+    private const float MinTrailDelay = 0f;
 
     private readonly HashSet<Enemy> _hitEnemies = new HashSet<Enemy>();
     private Homing _runtimeHoming;
@@ -204,7 +208,55 @@ public class Arrow : MonoBehaviour
             Instantiate(spawnSO.SpawnPrefabOnDestroy, transform.position, transform.rotation);
         }
 
+        DetachTrails();
         Destroy(gameObject);
+    }
+
+    private void DetachTrails()
+    {
+        Transform trailRoot = transform.Find(TrailChildName);
+        if (trailRoot != null)
+        {
+            TrailRenderer[] rootTrails = trailRoot.GetComponentsInChildren<TrailRenderer>();
+            float maxTrailTime = StopTrailsAndGetMaxTime(rootTrails);
+            float delay = Mathf.Max(MinTrailDelay, Mathf.Max(TrailDestroyDelay, maxTrailTime));
+            trailRoot.SetParent(null);
+            Destroy(trailRoot.gameObject, delay);
+            return;
+        }
+
+        TrailRenderer[] childTrails = GetComponentsInChildren<TrailRenderer>();
+        for (int i = 0; i < childTrails.Length; i++)
+        {
+            TrailRenderer trail = childTrails[i];
+            if (trail == null)
+            {
+                continue;
+            }
+
+            trail.emitting = false;
+            float delay = Mathf.Max(MinTrailDelay, Mathf.Max(TrailDestroyDelay, trail.time));
+            trail.transform.SetParent(null);
+            Destroy(trail.gameObject, delay);
+        }
+    }
+
+    private static float StopTrailsAndGetMaxTime(TrailRenderer[] trails)
+    {
+        float maxTime = MinTrailDelay;
+        for (int i = 0; i < trails.Length; i++)
+        {
+            TrailRenderer trail = trails[i];
+            if (trail == null)
+            {
+                continue;
+            }
+
+            trail.emitting = false;
+            maxTime = Mathf.Max(maxTime, trail.time);
+        }
+
+        return maxTime;
     }
     #endregion
 }
