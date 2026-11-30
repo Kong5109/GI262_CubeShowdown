@@ -60,7 +60,13 @@ public class Enemy : MonoBehaviour
     #region Public Methods
     public void TakeDamage(int damage)
     {
+        if (_isDead || damage <= MinGoldDropAmount)
+        {
+            return;
+        }
+
         HP -= damage;
+        FloatingPopupManager.Instance?.ShowDamage(transform.position, damage);
         CheckDeath();
     }
 
@@ -180,7 +186,11 @@ public class Enemy : MonoBehaviour
             ? Target
             : FindNearestPlayer();
 
-        recipient?.AddGold(GoldDropAmount);
+        if (recipient != null)
+        {
+            recipient.AddGold(GoldDropAmount);
+            FloatingPopupManager.Instance?.ShowGold(transform.position, GoldDropAmount);
+        }
     }
     #endregion
 }

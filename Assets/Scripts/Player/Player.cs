@@ -57,6 +57,7 @@ public class Player : MonoBehaviour
         }
 
         SetHP(CurrentHP - amount);
+        FloatingPopupManager.Instance?.ShowDamage(transform.position, amount);
     }
 
     public void Heal(int amount)
