@@ -9,6 +9,11 @@ public class PlayerHudUI : MonoBehaviour
 
     [field: Header("HUD Settings")]
     [field: SerializeField] public float SmoothFillSpeed { get; private set; } = 8f;
+    [field: SerializeField] public float LowHpThreshold { get; private set; } = 0.3f;
+    [field: SerializeField] public Color NormalHpColor { get; private set; } = new Color(0.90f, 0.22f, 0.27f, 1f);
+    [field: SerializeField] public Color LowHpColor { get; private set; } = new Color(1f, 0.14f, 0.18f, 1f);
+    [field: SerializeField] public float PulseScale { get; private set; } = 1.12f;
+    [field: SerializeField] public float PulseRecoverSpeed { get; private set; } = 10f;
 
     [Header("UI Elements")]
     [SerializeField] private UnityEngine.UI.Image _hpFillImage;
@@ -17,21 +22,26 @@ public class PlayerHudUI : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Text _bowText;
     [SerializeField] private UnityEngine.UI.Text _arrowText;
 
+    [Header("Feedback Targets")]
+    [SerializeField] private RectTransform _hpPulseTarget;
+    [SerializeField] private RectTransform _goldPulseTarget;
+
     private const float MinFill = 0f;
     private const float MaxFill = 1f;
     private const float FillSnapThreshold = 0.001f;
+    private const float ScaleSnapThreshold = 0.001f;
     private const int ZeroHealth = 0;
+    private const int UninitializedValue = -1;
 
     private const string HpFormat = "{0}/{1}";
-    private const string GoldFormat = "Gold: {0} G";
-    private const string BowFormat = "Bow: {0}";
-    private const string ArrowFormat = "Arrow: {0}";
+    private const string GoldFormat = "{0:N0}";
     private const string EmptyNamePlaceholder = "-";
     private const string CloneSuffix = "(Clone)";
 
     private float _targetHpFill = MaxFill;
-    private int _lastObservedHp = -1;
-    private int _lastObservedMaxHp = -1;
+    private int _lastObservedHp = UninitializedValue;
+    private int _lastObservedMaxHp = UninitializedValue;
+    private int _lastObservedGold = UninitializedValue;
     #endregion
 
     #region Unity Lifecycle
@@ -57,6 +67,8 @@ public class PlayerHudUI : MonoBehaviour
     {
         SyncHealthIfChangedExternally();
         UpdateSmoothHpFill();
+        RecoverPulseScale(_hpPulseTarget);
+        RecoverPulseScale(_goldPulseTarget);
     }
 
     private void OnDisable()
@@ -87,6 +99,7 @@ public class PlayerHudUI : MonoBehaviour
     {
         int clampedMax = Mathf.Max(ZeroHealth, maxHp);
         int clampedCurrent = Mathf.Clamp(currentHp, ZeroHealth, clampedMax);
+        bool didHpChange = _lastObservedHp != UninitializedValue && clampedCurrent != _lastObservedHp;
 
         _lastObservedHp = clampedCurrent;
         _lastObservedMaxHp = clampedMax;
@@ -98,13 +111,28 @@ public class PlayerHudUI : MonoBehaviour
         {
             _hpText.text = string.Format(HpFormat, clampedCurrent, clampedMax);
         }
+
+        UpdateHpColor();
+
+        if (didHpChange)
+        {
+            TriggerPulse(_hpPulseTarget);
+        }
     }
 
     public void UpdateGold(int gold)
     {
+        bool didGoldChange = _lastObservedGold != UninitializedValue && gold != _lastObservedGold;
+        _lastObservedGold = gold;
+
         if (_goldText != null)
         {
             _goldText.text = string.Format(GoldFormat, gold);
+        }
+
+        if (didGoldChange)
+        {
+            TriggerPulse(_goldPulseTarget);
         }
     }
 
@@ -115,8 +143,7 @@ public class PlayerHudUI : MonoBehaviour
             return;
         }
 
-        string bowName = bowData != null ? CleanAssetName(bowData.name) : EmptyNamePlaceholder;
-        _bowText.text = string.Format(BowFormat, bowName);
+        _bowText.text = bowData != null ? CleanAssetName(bowData.name) : EmptyNamePlaceholder;
     }
 
     public void UpdateArrow(GameObject arrowPrefab)
@@ -126,8 +153,7 @@ public class PlayerHudUI : MonoBehaviour
             return;
         }
 
-        string arrowName = arrowPrefab != null ? CleanAssetName(arrowPrefab.name) : EmptyNamePlaceholder;
-        _arrowText.text = string.Format(ArrowFormat, arrowName);
+        _arrowText.text = arrowPrefab != null ? CleanAssetName(arrowPrefab.name) : EmptyNamePlaceholder;
     }
     #endregion
 
@@ -218,12 +244,49 @@ public class PlayerHudUI : MonoBehaviour
         _hpFillImage.fillAmount = Mathf.Lerp(_hpFillImage.fillAmount, _targetHpFill, SmoothFillSpeed * Time.deltaTime);
     }
 
+    private void UpdateHpColor()
+    {
+        if (_hpFillImage == null)
+        {
+            return;
+        }
+
+        _hpFillImage.color = _targetHpFill <= LowHpThreshold ? LowHpColor : NormalHpColor;
+    }
+
     private void SnapHpFill()
     {
         if (_hpFillImage != null)
         {
             _hpFillImage.fillAmount = _targetHpFill;
+            UpdateHpColor();
         }
+    }
+
+    private void TriggerPulse(RectTransform target)
+    {
+        if (target == null)
+        {
+            return;
+        }
+
+        target.localScale = Vector3.one * PulseScale;
+    }
+
+    private void RecoverPulseScale(RectTransform target)
+    {
+        if (target == null)
+        {
+            return;
+        }
+
+        if ((target.localScale - Vector3.one).sqrMagnitude <= ScaleSnapThreshold * ScaleSnapThreshold)
+        {
+            target.localScale = Vector3.one;
+            return;
+        }
+
+        target.localScale = Vector3.Lerp(target.localScale, Vector3.one, PulseRecoverSpeed * Time.deltaTime);
     }
 
     private static string CleanAssetName(string rawName)
