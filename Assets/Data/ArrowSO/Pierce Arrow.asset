@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d7c0f50b06002f4a851266687bbac1a, type: 3}
   m_Name: Pierce Arrow
   m_EditorClassIdentifier: Assembly-CSharp::PierceArrowSO
-  <Speed>k__BackingField: 20
-  <LifeTime>k__BackingField: 10
-  <Damage>k__BackingField: 30
-  <MaxPierceCount>k__BackingField: 2
+  <Speed>k__BackingField: 25
+  <LifeTime>k__BackingField: 6
+  <Damage>k__BackingField: 28
+  <MaxPierceCount>k__BackingField: 3

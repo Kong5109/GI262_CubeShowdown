@@ -27,6 +27,10 @@ public class Enemy : MonoBehaviour
     [field: SerializeField] public GoldPickup GoldDropPrefab { get; private set; }
     [field: SerializeField] public Vector3 DropSpawnOffset { get; private set; } = new Vector3(0f, 0.5f, 0f);
 
+    [field: Header("VFX")]
+    [field: SerializeField] public ParticleSystem BloodVfxPrefab { get; private set; }
+    [field: SerializeField] public Vector3 BloodSpawnOffset { get; private set; } = new Vector3(0f, 1.0f, 0f);
+
     public int MaxHP { get; private set; }
     public bool IsDead => _isDead;
     public bool IsStunned => _stunSources.Count > 0;
@@ -84,6 +88,7 @@ public class Enemy : MonoBehaviour
 
         HP = Mathf.Max(DeathHPThreshold, HP - damage);
         OnHealthChanged?.Invoke(HP, MaxHP);
+        SpawnBloodVfx();
         FloatingPopupManager.Instance?.ShowDamage(transform.position, damage);
         CheckDeath();
     }
@@ -261,6 +266,16 @@ public class Enemy : MonoBehaviour
             SoundManager.Instance?.Play(SoundType.CoinGet);
             FloatingPopupManager.Instance?.ShowGold(transform.position, GoldDropAmount);
         }
+    }
+
+    private void SpawnBloodVfx()
+    {
+        if (BloodVfxPrefab == null)
+        {
+            return;
+        }
+
+        Instantiate(BloodVfxPrefab, transform.position + BloodSpawnOffset, Quaternion.identity);
     }
     #endregion
 }

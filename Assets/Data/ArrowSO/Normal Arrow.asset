@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eec3926c28e378d439e8ef50905e62f8, type: 3}
   m_Name: Normal Arrow
   m_EditorClassIdentifier: Assembly-CSharp::ArrowSO
-  <Speed>k__BackingField: 20
-  <LifeTime>k__BackingField: 10
-  <Damage>k__BackingField: 30
+  <Speed>k__BackingField: 22
+  <LifeTime>k__BackingField: 6
+  <Damage>k__BackingField: 25

@@ -347,6 +347,8 @@ MonoBehaviour:
   <GoldDropAmount>k__BackingField: 10
   <GoldDropPrefab>k__BackingField: {fileID: 0}
   <DropSpawnOffset>k__BackingField: {x: 0, y: 0.5, z: 0}
+  <BloodVfxPrefab>k__BackingField: {fileID: 5463249739091123975, guid: 9e5e7615690bc6e429e7f2812defdfd6, type: 3}
+  <BloodSpawnOffset>k__BackingField: {x: 0, y: 1, z: 0}
 --- !u!114 &7394988090184843907
 MonoBehaviour:
   m_ObjectHideFlags: 0

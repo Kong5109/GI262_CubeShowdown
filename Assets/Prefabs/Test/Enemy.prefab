@@ -132,9 +132,16 @@ MonoBehaviour:
   <Target>k__BackingField: {fileID: 0}
   <TargetRefreshInterval>k__BackingField: 0.25
   <AttackTriggerRange>k__BackingField: 1.5
+  <AttackDamage>k__BackingField: 15
+  <AttackHitboxStartNormalized>k__BackingField: 0.35
+  <AttackHitboxEndNormalized>k__BackingField: 0.65
+  <AttackHitboxOffset>k__BackingField: {x: 0, y: 1, z: 1}
+  <AttackHitboxSize>k__BackingField: {x: 1.2, y: 1.4, z: 1.4}
   <GoldDropAmount>k__BackingField: 10
   <GoldDropPrefab>k__BackingField: {fileID: 0}
   <DropSpawnOffset>k__BackingField: {x: 0, y: 0.5, z: 0}
+  <BloodVfxPrefab>k__BackingField: {fileID: 5463249739091123975, guid: 9e5e7615690bc6e429e7f2812defdfd6, type: 3}
+  <BloodSpawnOffset>k__BackingField: {x: 0, y: 1, z: 0}
 --- !u!1 &1859429323008444052
 GameObject:
   m_ObjectHideFlags: 0

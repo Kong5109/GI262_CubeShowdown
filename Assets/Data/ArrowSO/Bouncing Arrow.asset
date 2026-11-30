@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74cbd328da2c1664db7e1d2c577afad3, type: 3}
   m_Name: Bouncing Arrow
   m_EditorClassIdentifier: Assembly-CSharp::BouncingArrowSO
-  <Speed>k__BackingField: 20
-  <LifeTime>k__BackingField: 10
-  <Damage>k__BackingField: 30
+  <Speed>k__BackingField: 22
+  <LifeTime>k__BackingField: 7
+  <Damage>k__BackingField: 32
   <Bouncing>k__BackingField:
     <BounceRange>k__BackingField: 7
     <MaxBounceCount>k__BackingField: 5

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ice Arrow
   m_EditorClassIdentifier: Assembly-CSharp::EffectArrowSO
   <Speed>k__BackingField: 20
-  <LifeTime>k__BackingField: 10
-  <Damage>k__BackingField: 30
+  <LifeTime>k__BackingField: 6
+  <Damage>k__BackingField: 22
   <Effects>k__BackingField:
   - {fileID: 7362907374459136132, guid: 0cb7c6839a3245ffbd9911bb6d6b92d8, type: 3}

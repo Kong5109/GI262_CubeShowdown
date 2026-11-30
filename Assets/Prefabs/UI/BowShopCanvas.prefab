@@ -1674,19 +1674,19 @@ MonoBehaviour:
     <DisplayName>k__BackingField: SingleShot Bow
     <Cost>k__BackingField: 0
     <OwnedByDefault>k__BackingField: 1
-    <Icon>k__BackingField: {fileID: 0}
+    <Icon>k__BackingField: {fileID: 21300000, guid: 87c5be93c01ed6348b7ba3df076df702, type: 3}
     <BowData>k__BackingField: {fileID: 11400000, guid: 6ee3d30c276368f4da43db40fc29f73a, type: 2}
   - <BowId>k__BackingField: double_shot
     <DisplayName>k__BackingField: DoubleShot Bow
     <Cost>k__BackingField: 100
     <OwnedByDefault>k__BackingField: 0
-    <Icon>k__BackingField: {fileID: 0}
+    <Icon>k__BackingField: {fileID: 21300000, guid: 0d1fa91d54e26094599f30d51db96b03, type: 3}
     <BowData>k__BackingField: {fileID: 11400000, guid: 79e6fad04ea539642af13a66bef85f2d, type: 2}
   - <BowId>k__BackingField: spread_shot
     <DisplayName>k__BackingField: SpreadShot Bow
     <Cost>k__BackingField: 200
     <OwnedByDefault>k__BackingField: 0
-    <Icon>k__BackingField: {fileID: 0}
+    <Icon>k__BackingField: {fileID: 21300000, guid: c859f7dbe952a474fbd434b4f82b765b, type: 3}
     <BowData>k__BackingField: {fileID: 11400000, guid: 63ca4bdfd7b8d7b478b8739abfa57af2, type: 2}
   _panelRoot: {fileID: 9087854698657041137}
   _goldText: {fileID: 8257990811903633551}

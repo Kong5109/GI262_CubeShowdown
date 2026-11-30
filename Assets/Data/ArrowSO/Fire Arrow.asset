@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f8eb7ae1f8e1e545b26f0c226ec928a, type: 3}
   m_Name: Fire Arrow
   m_EditorClassIdentifier: Assembly-CSharp::EffectArrowSO
-  <Speed>k__BackingField: 20
-  <LifeTime>k__BackingField: 10
-  <Damage>k__BackingField: 30
+  <Speed>k__BackingField: 21
+  <LifeTime>k__BackingField: 6
+  <Damage>k__BackingField: 24
   <Effects>k__BackingField:
   - {fileID: 7362907374459136132, guid: 353e5b549c0c49b7a6e08173761ef335, type: 3}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Freeze Arrow
   m_EditorClassIdentifier: Assembly-CSharp::EffectArrowSO
   <Speed>k__BackingField: 20
-  <LifeTime>k__BackingField: 10
-  <Damage>k__BackingField: 30
+  <LifeTime>k__BackingField: 6
+  <Damage>k__BackingField: 26
   <Effects>k__BackingField:
   - {fileID: 7362907374459136132, guid: 206f8b3781474091bcc2063bf1dd381f, type: 3}
