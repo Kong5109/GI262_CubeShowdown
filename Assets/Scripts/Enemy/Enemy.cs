@@ -20,10 +20,12 @@ public class Enemy : MonoBehaviour
     [field: SerializeField] public GoldPickup GoldDropPrefab { get; private set; }
     [field: SerializeField] public Vector3 DropSpawnOffset { get; private set; } = new Vector3(0f, 0.5f, 0f);
 
+    public int MaxHP { get; private set; }
     public bool IsStunned => _stunSources.Count > 0;
     public float EffectiveSpeed => IsStunned ? ZeroSpeed : Speed * _speedMultiplier;
 
     public event Action OnAttacking;
+    public event Action<int, int> OnHealthChanged;
     public event Action<Enemy> OnDied;
 
     private const float DefaultSpeedMultiplier = 1f;
@@ -41,6 +43,11 @@ public class Enemy : MonoBehaviour
     #endregion
 
     #region Unity Lifecycle
+    private void Awake()
+    {
+        MaxHP = Mathf.Max(DeathHPThreshold, HP);
+    }
+
     private void Start()
     {
         UpdateTarget();
@@ -65,7 +72,8 @@ public class Enemy : MonoBehaviour
             return;
         }
 
-        HP -= damage;
+        HP = Mathf.Max(DeathHPThreshold, HP - damage);
+        OnHealthChanged?.Invoke(HP, MaxHP);
         FloatingPopupManager.Instance?.ShowDamage(transform.position, damage);
         CheckDeath();
     }
